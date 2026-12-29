@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<title>Reiswijzer Australië</title>
+<meta name="claude:search" content="Nederlandstalige budgetcalculator voor een gezinsvakantie in Australië. Bezoekers vullen budget, gezinsgrootte, aantal dagen en reisperiode in en zien welk van drie vakantiescenario's past, met een kostenverdeling. Geïllustreerd met een outbacklandschap en een groen Australisch verkeersbord.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0f0b);--ink:light-dark(#24110b,#fbeee6);--soft:light-dark(#6b4d42,#d3b5a7);--line:light-dark(#e6d5cc,#4a2d23);--panel:light-dark(#fff,#2a1711);
+--earth:light-dark(#a8321a,#7d2412);--reef:light-dark(#0a6470,#084851);--sun:#ffc21a;--sign:#00693e;
+--sky1:light-dark(#ffc98a,#1d1840);--sky2:light-dark(#ffe9c4,#8a3a4c);--rock:light-dark(#c9431f,#7a2616);--rock2:light-dark(#9c2c14,#571a10);--ground:light-dark(#d9622f,#5e2012);--far:light-dark(#e9946a,#6b2c3a);--orb:light-dark(#fff6d8,#f6e7c8);
+--c0:light-dark(#b8391b,#e8603c);--c1:light-dark(#0a7c8a,#35a9b7);--c2:#f2b010;--c3:light-dark(#5b2a5e,#b98bd0);--c4:light-dark(#f08a9b,#f5a5b2)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,5vw,52px);font-weight:900}h2{font-size:clamp(28px,3.6vw,42px);font-weight:900;margin-bottom:14px}h3{font-size:21px;font-weight:800}
+p{margin:0 0 14px;max-width:68ch}ul{margin:0;padding-left:20px}li{margin-bottom:5px}a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.in{max-width:1240px;margin:auto}.band,header{padding:clamp(40px,6vw,80px) max(5vw,16px)}
+header{position:relative;isolation:isolate;padding-bottom:clamp(110px,12vw,170px);background:var(--sky1);overflow:hidden}
+header>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+header .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px clamp(28px,5vw,72px);align-items:end}
+.lead{font-size:19px;margin:12px 0 0;max-width:46ch}
+form{background:var(--panel);border-radius:10px;padding:20px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:22px}
+label{grid-column:span 2;font-weight:600;font-size:15px}label.w{grid-column:span 3}
+input,select{display:block;width:100%;height:46px;margin-top:4px;padding:3px 10px 0;font:600 17px Overpass,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--soft);border-radius:6px}
+.sign{position:relative;background:var(--sign);color:#fff;border-radius:14px;padding:26px;box-shadow:inset 0 0 0 5px var(--sign),inset 0 0 0 8px #fff}
+header .sign::before,header .sign::after{content:"";position:absolute;top:100%;height:120px;width:14px;background:linear-gradient(90deg,#d8d4cf,#8b8580)}header .sign::before{left:18%}header .sign::after{right:18%}
+.sign h2{font-size:clamp(27px,3.2vw,38px);margin-bottom:6px}.sign p{margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:baseline;font-weight:800;font-size:clamp(20px,2.4vw,27px);padding:7px 10px 3px;border-radius:6px;white-space:nowrap}.row small{font-size:14px;font-weight:600;margin-left:8px}.row.on{background:var(--sun);color:#17100d}
+.sign .note{font-size:14px;margin:12px 0 0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(28px,5vw,72px)}
+.bar{margin:0 0 20px}.bar b{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.track{position:relative;height:38px;margin-top:5px;display:flex;gap:2px}.track i{display:block;height:100%}.track u{position:absolute;top:-5px;bottom:-5px;width:3px;margin-left:-1px;background:currentColor}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}th:first-child,td:first-child{text-align:left}tfoot td{font-weight:900;border-bottom:0}th.on,td.on{background:color-mix(in srgb,var(--sun) 28%,transparent)}
+.sw{display:inline-block;width:13px;height:13px;margin-right:8px;border-radius:2px}
+.small{font-size:15px}.soft{color:var(--soft)}
+footer{background:#17100d;color:#fff;padding:36px max(5vw,16px)}footer p{margin:0 0 6px}
+@media(max-width:860px){header .in,.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){table{font-size:14px}th,td{padding:9px 3px}label,label.w{grid-column:span 3}label:first-child{grid-column:1/-1}.sign{padding:22px 18px}header .row small{display:none}}
+</style></head><body>
+<header id="top">
+<svg viewBox="0 0 1440 760" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="s" x2="0" y2="1"><stop style="stop-color:var(--sky1)"/><stop offset=".8" style="stop-color:var(--sky2)"/></linearGradient><linearGradient id="r" x2="0" y2="1"><stop style="stop-color:var(--rock)"/><stop offset="1" style="stop-color:var(--rock2)"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h1440v760H0z"/><circle cx="1130" cy="170" r="92" fill="var(--orb)"/>
+<path fill="var(--far)" d="M0 566c80-34 130-20 190-46 60-24 120 6 190 10 110 8 180-24 280-10 160 20 500-20 780 20v80H0z"/>
+<path fill="url(#r)" d="M250 600c18-62 40-128 96-158 50-28 150-22 240-34 130-16 270-20 390-4 90 12 150 10 190 52 34 36 52 100 66 144z"/>
+<path fill="none" stroke="var(--rock2)" stroke-width="9" stroke-linecap="round" d="M372 470c-14 40-18 70-24 118M468 452c-4 50-22 80-24 138M590 440c6 50-14 90-10 148M716 432c-8 50 12 90 4 156M850 428c10 50-8 100 6 160M975 436c-6 50 18 90 18 150M1080 450c4 50 26 80 32 138"/>
+<path fill="var(--ground)" d="M0 590c300-22 1000-20 1440 0v170H0z"/><path fill="var(--rock2)" opacity=".45" d="M0 690c200-30 330 20 520 6s240-40 480-20 300 10 440-6v90H0z"/>
+<path fill="#4a3a38" d="M694 588h22l190 172H470z"/><path fill="#fff" d="M703 600h4l2 18h-7zM700 634h9l3 24h-15zM695 676h19l5 34h-28zM688 726h33l5 34h-43z"/>
+<g fill="none" stroke="#e8bd4a" stroke-width="5" stroke-linecap="round"><path id="g" d="M150 712c-4-22-16-34-28-40M150 712c-2-28-6-42-12-56M150 712c2-28 4-44 10-58M150 712c6-22 18-34 32-38"/><use href="#g" x="190" y="24"/><use href="#g" x="880" y="-30"/><use href="#g" x="1130" y="14"/><use href="#g" x="-110" y="-50"/><use href="#g" x="1000" y="40"/></g></svg>
+<div class="in"><div><h1>Welke vakantie in Australië past bij jullie budget?</h1><p class="lead">Vul je budget en gezin in. Je ziet meteen welke vakantie vanaf Amsterdam haalbaar is.</p>
+<form id="f"><label>Totaalbudget (€)<input id="bud" type="number" inputmode="numeric" min="0" step="100" value="12000"></label><label>Volwassenen<input id="vol" type="number" min="1" max="6" value="2"></label><label>Kinderen<input id="kin" type="number" min="0" max="8" value="2"></label>
+<label class="w">Aantal dagen<input id="dag" type="number" min="1" max="60" value="14"></label><label class="w">Reisperiode<select id="per"><option value="1,2,3">Jan t/m mrt</option><option value="4,5,6">Apr t/m jun</option><option value="7,8,9" selected>Jul t/m sep</option><option value="10,11,12">Okt t/m dec</option></select></label>
+</form></div>
+<div class="sign" id="adv" aria-live="polite"></div></div></header>
+
+<section class="band" id="kosten"><div class="in"><h2>Waar gaat het geld heen?</h2><p id="ktxt"></p><div class="two"><div><div id="bars"></div><p class="small soft">De verticale streep is jullie budget.</p></div><div><table id="tab"></table></div></div>
+<div class="two small" style="margin-top:28px">
+<p><b>Budget:</b> camping, kleine huurauto, zelf koken, geen betaalde activiteiten.<br><b>Midden:</b> hotel met 3 sterren, huurauto, om de dag uit eten en een dagtocht naar het rif.<br><b>Luxe:</b> hotel met 5 sterren, huurauto en binnenlandse vluchten, elke dag uit eten, een dagtocht naar het rif en een meerdaagse tour.</p>
+<p>Prijzen verzameld op 27 december 2026. De bedragen zijn een indicatie; vliegprijzen kunnen sterk afwijken. De reisperiode verandert de berekening niet. Verzekering, bagage, brandstof, transfers en kampeerspullen zijn niet meegerekend.</p></div></div></section>
+
+<footer><div class="in"><p><b>Reiswijzer Australië</b></p><p>Profielwerkstuk 2026/2027 van Milan en Matthijs. Bij de bouw van deze website is AI (Claude) gebruikt.</p></div></footer>
+<script>{
+const $=i=>document.getElementById(i),eu=n=>'€\u00a0'+Math.round(n).toLocaleString('nl-NL');
+const N=['Budget','Midden','Luxe'],K=['Vluchten','Accommodatie','Vervoer','Eten','Activiteiten'];
+// Kosten per scenario: n personen, d dagen (d overnachtingen), 1 kamer per 4 personen, 1 auto per gezin
+const calc=(n,d)=>{const k=Math.ceil(n/4),eten=n*d*10;return[
+ [665*n,30*d,50*d,eten,0],
+ [1133*n,115*k*d,86*d,eten+20*n*d/2,100*n],
+ [1500*n,249*k*d,86*d+2*50*n,eten+35*n*d,650*n]]};
+const som=a=>a.reduce((x,y)=>x+y,0);
+// Duurste scenario dat binnen het budget past, of -1
+const advies=(t,b)=>t.reduce((r,x,i)=>x<=b?i:r,-1);
+const bar=(l,t,seg,b,m)=>`<div class="bar"><b><span>${l}</span><span>${eu(t)}, ${t<=b?'past':eu(t-b)+' te duur'}</span></b><div class="track">${seg}${b<=m?`<u style="left:${b/m*100}%"></u>`:''}</div></div>`;
+const val=(i,a,z)=>Math.min(z,Math.max(a,Math.round(+$(i).value)||a));
+const draw=()=>{
+ const b=Math.max(0,+$('bud').value||0),v=val('vol',1,6),c=val('kin',0,8),d=val('dag',1,60),n=v+c;
+ const s=calc(n,d),t=s.map(som),a=advies(t,b),wie=`${n} ${n>1?'personen':'persoon'}, ${d} ${d>1?'dagen':'dag'}`;
+ $('adv').innerHTML=(a<0?`<h2>Budget niet voldoende</h2><p>Je komt ${eu(t[0]-b)} tekort voor de goedkoopste vakantie.</p>`:`<h2>Advies: scenario ${N[a]}</h2><p>Je houdt ${eu(b-t[a])} over.</p>`)+t.map((x,i)=>`<div class="row ${i===a?'on':''}"><span>${N[i]}<small>${['camping','hotel, 3 sterren','hotel, 5 sterren'][i]}</small></span><span>${eu(x)}</span></div>`).join('')+`<p class="note">Voor ${wie}. Indicatie met prijzen van 27 december 2026; de vliegprijs kan sterk afwijken.</p>`;
+ $('ktxt').textContent=`Totale kosten voor ${wie}. In scenario Budget gaat ${Math.round(s[0][0]/t[0]*100)} procent naar de vlucht.`;
+ const m=Math.max(...t);
+ $('bars').innerHTML=t.map((x,i)=>bar(N[i],x,s[i].map((y,j)=>y?`<i style="width:${y/m*100}%;background:var(--c${j})"></i>`:'').join(''),b,m)).join('');
+ const o=i=>i===a?' class="on"':'';
+ $('tab').innerHTML=`<thead><tr><th>Kostenpost</th>${N.map((x,i)=>`<th${o(i)}>${x}</th>`).join('')}</tr></thead><tbody>${K.map((k,j)=>`<tr><td><span class="sw" style="background:var(--c${j})"></span>${k}</td>${s.map((x,i)=>`<td${o(i)}>${eu(x[j])}</td>`).join('')}</tr>`).join('')}<tr><td>Visum (eVisitor)</td>${N.map((x,i)=>`<td${o(i)}>€ 0</td>`).join('')}</tr></tbody><tfoot><tr><td>Totaal</td>${t.map((x,i)=>`<td${o(i)}>${eu(x)}</td>`).join('')}</tr></tfoot>`;
+};
+$('f').addEventListener('input',draw);$('f').onsubmit=e=>e.preventDefault();draw();
+}</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+
+</body></html>
